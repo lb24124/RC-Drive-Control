@@ -1,0 +1,178 @@
+/* Estilo equivalente al tema "Racing" de la app Android (Theme.kt). Variables aplicadas por applyPaletteVars(). */
+:root {
+  --bg: #0B0D10; --panel: #161A20; --panel-border: #2C333C; --accent: #E53935;
+  --text: #ECEFF1; --text-dim: #9AA4AF; --metal-light: #6E7781; --metal-dark: #262B31;
+  --accent-18: rgba(229, 57, 53, .18); --metal-light-70: rgba(110, 119, 129, .7); --panel-98: rgba(22, 26, 32, .98);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: Roboto, "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-size: 14px;
+  overflow: hidden; overscroll-behavior: none;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
+}
+button { font: inherit; color: inherit; }
+input { font: inherit; }
+
+.app { height: 100dvh; width: 100vw; padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  background: radial-gradient(ellipse at 50% -20%, var(--accent-18), transparent 60%), var(--bg); display: flex; flex-direction: column; }
+
+/* ----------------------------------------------------------- utilidades */
+.row { display: flex; flex-direction: row; align-items: center; }
+.row.wrap { flex-wrap: wrap; }
+.row.space { justify-content: space-between; gap: 8px; }
+.col { display: flex; flex-direction: column; min-height: 0; }
+.grow { flex: 1 1 0; min-width: 0; }
+.scroll { overflow-y: auto; overflow-x: hidden; min-height: 0; }
+.dim { color: var(--text-dim); }
+.small { font-size: 12px; }
+.center { text-align: center; display: flex; justify-content: center; }
+.icon { display: inline-flex; flex: none; }
+.icon svg { width: 100%; height: 100%; fill: currentColor; }
+
+/* ----------------------------------------------------------- componentes base */
+.panel { background: linear-gradient(180deg, var(--panel), var(--panel-98)); border: 1px solid var(--panel-border); border-radius: 14px;
+  display: flex; flex-direction: column; gap: 6px; min-height: 0; min-width: 0; }
+.panel-title { color: var(--text-dim); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+.led { display: inline-block; border-radius: 50%; flex: none; }
+.badge { display: inline-block; border: 1px solid; border-radius: 8px; padding: 2px 8px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.banner { border: 1px solid; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 600; }
+.rc-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 8px 14px;
+  border-radius: 10px; border: 1px solid var(--metal-light); background: linear-gradient(180deg, var(--metal-light-70), var(--metal-dark));
+  font-weight: 700; cursor: pointer; white-space: nowrap; }
+.rc-button:disabled { opacity: .4; cursor: default; }
+.rc-button:not(:disabled):active { filter: brightness(1.25); }
+.hold-button { display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 900; border: 2px solid;
+  border-radius: 14px; background: linear-gradient(180deg, #3a414a, var(--metal-dark)); cursor: pointer; touch-action: none;
+  min-height: 44px; padding: 4px; }
+.hold-button:disabled { opacity: .45; cursor: default; }
+.hold-button.pressed { box-shadow: 0 0 18px currentColor inset; }
+.switch { position: relative; width: 52px; height: 30px; flex: none; border-radius: 15px; border: 2px solid var(--metal-light);
+  background: var(--metal-dark); cursor: pointer; padding: 0; }
+.switch .thumb { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--text-dim); transition: left .15s; }
+.switch.on { background: var(--accent); border-color: var(--accent); }
+.switch.on .thumb { left: 25px; background: #fff; }
+.switch:disabled { opacity: .4; }
+.slider { width: 100%; accent-color: var(--accent); height: 28px; touch-action: none; }
+.text-button { background: none; border: none; color: var(--accent); font-weight: 700; cursor: pointer; padding: 6px 10px; }
+.spinner { width: 14px; height: 14px; border: 2px solid var(--text-dim); border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ----------------------------------------------------------- inicio */
+.home { flex: 1; display: flex; gap: 14px; min-height: 0; }
+.home-col { flex: 1 1 0; display: flex; flex-direction: column; gap: 10px; min-height: 0; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.display { font-size: 34px; font-weight: 900; line-height: 1.05; }
+.grow-panel { flex: 1; }
+.link-text { font-weight: 700; font-size: 15px; }
+.device-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; min-height: 60px; }
+.device { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--panel-border);
+  background: transparent; cursor: pointer; text-align: left; }
+.device.selected { border-color: var(--accent); background: var(--accent-18); }
+.device-text { display: flex; flex-direction: column; }
+.device-text small { color: var(--text-dim); }
+.choice { flex: 1; padding: 10px 8px; border-radius: 10px; border: 1px solid var(--panel-border); background: var(--metal-dark);
+  font-weight: 700; cursor: pointer; }
+.choice.small { padding: 6px 8px; font-size: 12px; flex: 0 1 auto; }
+.choice.sel { border-color: var(--accent); background: var(--accent-18); color: var(--accent); }
+.mode-card { flex: 1 1 0; height: 130px; display: flex; align-items: center; gap: 12px; padding: 14px; text-align: left; cursor: pointer;
+  border-radius: 16px; border: 2px solid transparent; min-width: 0;
+  background: linear-gradient(var(--panel), var(--panel)) padding-box, linear-gradient(135deg, var(--accent), var(--metal-light)) border-box; }
+.mode-card:active { filter: brightness(1.2); }
+.mode-title { display: block; font-size: 18px; font-weight: 900; }
+.mode-sub { display: block; font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+
+/* ----------------------------------------------------------- barra superior */
+.screen { flex: 1; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.top-bar { height: 44px; flex: none; display: flex; align-items: center; gap: 10px; }
+.icon-button { width: 44px; height: 44px; border-radius: 50%; border: none; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.top-title { font-weight: 900; font-size: 16px; letter-spacing: .05em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.spacer { flex: 1; }
+.top-link { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40vw; }
+.sim-link { background: none; border: none; color: #BA68C8; text-decoration: underline; cursor: pointer; font-size: 12px; }
+
+/* ----------------------------------------------------------- pantallas de conduccion */
+.drive-row { flex: 1; display: flex; gap: 10px; min-height: 0; }
+.sector { flex: 1 1 0; }
+.sector-col { flex: 1 1 0; }
+.sector-car { flex: 1.25 1 0; }
+.sector-brake, .sector-power { flex: .85 1 0; }
+.dpad { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8px; min-height: 0; }
+.pad-btn { min-height: 0; min-width: 0; overflow: hidden; }
+.pad-center { display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; color: var(--accent);
+  border-radius: 50%; border: 2px solid var(--panel-border); background: radial-gradient(circle, var(--metal-dark), var(--bg)); }
+.brake-btn { flex: 1; min-height: 80px; }
+.car-view { flex: 1; min-height: 120px; position: relative; display: flex; align-items: center; justify-content: center; }
+.car-view svg { width: 100%; height: 100%; }
+.warning-list { display: flex; flex-direction: column; gap: 4px; }
+.estop { flex: none; border-radius: 50%; border: 4px solid #ffcdd2; cursor: pointer; color: #fff; font-weight: 900; line-height: 1.05;
+  background: radial-gradient(circle at 35% 30%, #ff6f60, #E53935 45%, #8e0000); box-shadow: 0 0 0 4px #FFC107, 0 6px 16px rgba(0,0,0,.6);
+  touch-action: none; display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px; white-space: pre-line; }
+.estop:active { filter: brightness(1.2); }
+.estop.rearm { background: radial-gradient(circle at 35% 30%, #ffe082, #FFC107 50%, #a07800); color: #000; border-color: #fff8e1; box-shadow: 0 0 0 4px var(--metal-light); }
+
+/* teclado */
+.kbd-cluster { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.kbd-key { height: 52px; border-radius: 8px; border: 1px solid var(--metal-light); background: linear-gradient(180deg, #3a414a, var(--metal-dark));
+  display: flex; align-items: center; justify-content: center; font-weight: 900; box-shadow: 0 3px 0 #000; }
+.kbd-key.on { color: #000; transform: translateY(2px); box-shadow: 0 1px 0 #000; }
+.progress { height: 10px; border-radius: 5px; background: var(--metal-dark); overflow: hidden; }
+.progress > div { height: 100%; background: var(--accent); }
+
+/* diagnostico */
+.motor-box { flex: 1; border: 2px solid; border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px; min-height: 90px; }
+.chassis { width: 54px; flex: none; border-radius: 12px; border: 2px dashed var(--metal-light); display: flex; align-items: center; justify-content: center;
+  text-align: center; font-size: 11px; font-weight: 900; color: var(--text-dim); }
+.line { font-size: 12px; gap: 6px; }
+.log { flex: 1; min-height: 80px; overflow-y: auto; background: #000; border-radius: 8px; padding: 6px; font-family: ui-monospace, Consolas, "Roboto Mono", monospace;
+  font-size: 11px; line-height: 1.35; -webkit-user-select: text; user-select: text; white-space: pre-wrap; word-break: break-all; }
+
+/* configuracion */
+.setting { padding: 6px 0; border-bottom: 1px solid var(--panel-border); gap: 8px; }
+.setting:last-child { border-bottom: none; }
+
+/* dialogos y mensajes */
+.dialog-scrim { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; z-index: 20; padding: 16px; }
+.dialog { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 16px; padding: 16px; width: min(520px, 100%);
+  max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.dialog-actions { display: flex; justify-content: flex-end; }
+.snackbar { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(640px, calc(100vw - 32px));
+  background: #2b3038; border: 1px solid var(--metal-light); border-radius: 10px; padding: 10px 12px; display: flex; align-items: center; gap: 8px;
+  z-index: 30; box-shadow: 0 6px 20px rgba(0,0,0,.6); font-size: 13px; }
+.rotate-hint { display: none; }
+
+/* ----------------------------------------------------------- adaptacion a pantallas */
+/* Telefonos en horizontal (poca altura) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .app { padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
+  .panel { border-radius: 10px; padding: 8px !important; gap: 4px; }
+  .display { font-size: 24px; }
+  .mode-card { height: 84px; padding: 8px; }
+  .mode-title { font-size: 15px; }
+  .rc-button { min-height: 36px; padding: 6px 10px; font-size: 13px; }
+  .top-bar { height: 36px; }
+  .drive-row { gap: 6px; }
+  .home { gap: 8px; } .home-col { gap: 6px; }
+  .kbd-key { height: 40px; }
+  .brake-btn { min-height: 56px; }
+  .motor-box { min-height: 70px; padding: 6px; }
+  .pad-btn { font-size: clamp(10px, 1.6vw, 15px) !important; }
+  .brake-btn { font-size: 22px !important; }
+  .pad-center { font-size: 24px; }
+}
+/* Vertical o pantallas angostas: los paneles se apilan y la pagina se desplaza */
+@media (orientation: portrait), (max-width: 760px) {
+  body { overflow: auto; }
+  .app { height: auto; min-height: 100dvh; }
+  .home, .drive-row { flex-direction: column; }
+  .home-col, .sector, .sector-col { flex: none; }
+  .scroll { overflow: visible; }
+  .sector-pad .dpad { height: min(80vw, 340px); flex: none; }
+  .car-view { height: 260px; flex: none; }
+  .brake-btn { min-height: 90px; }
+  .device-list { max-height: 220px; }
+  .rotate-hint { display: block; text-align: center; color: var(--text-dim); font-size: 12px; padding: 8px; }
+}
+@media (orientation: landscape) and (min-width: 761px) { .rotate-hint { display: none; } }

@@ -7,6 +7,7 @@ Aplicación Android nativa (Kotlin + Jetpack Compose) y firmware Arduino para co
 - **Modo simulación**, **diagnóstico** y **prueba individual de motores**.
 - Dos protocolos: **Compatible** (comandos originales `F B L R S X D 1–8`) y **Avanzado** (proporcional, curvas, watchdog, telemetría).
 - Funciona sin Internet. Interfaz en español, horizontal, tema oscuro deportivo.
+- **Versión web** (Chrome en PC Windows y Android, Web Serial): https://rc-drive-control.vercel.app — código en [`web-app/`](web-app/README.md).
 
 ## Contenido
 
