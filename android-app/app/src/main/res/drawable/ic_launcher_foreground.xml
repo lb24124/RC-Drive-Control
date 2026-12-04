@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Volante deportivo estilizado (108dp, zona segura central de 66dp) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFB0B8C2"
+        android:pathData="M54,25a29,29 0,1 1,0 58a29,29 0,1 1,0 -58zM54,32a22,22 0,1 0,0 44a22,22 0,1 0,0 -44z" />
+    <path android:fillColor="#FFE53935" android:pathData="M51,25h6v8h-6z" />
+    <path android:fillColor="#FFB0B8C2"
+        android:pathData="M33,52h15l3,6h6l3,-6h15v6h-13l-5,9v9h-6v-9l-5,-9h-13z" />
+    <path android:fillColor="#FFE53935"
+        android:pathData="M54,49a6,6 0,1 1,0 12a6,6 0,1 1,0 -12z" />
+</vector>
